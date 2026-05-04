@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Swanubhav Screener</title>
+
+   
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        screener<span class="dot">.ai</span>
+    </div>
+
+    <nav class="nav-links">
+        <a href="#" class="active">HOME</a>
+        <a href="#">SCREENS</a>
+        <a href="#">TOOLS</a>
+    </nav>
+
+   <div class="nav-right" id="navAuth">
+    <button class="login-btn" onclick="openLogin()">LOGIN</button>
+    <button class="account-btn" onclick="openRegister()">REGISTER</button>
+</div>
+
+</header>
+
+
+<section class="hero">
+    <h1>Stock Analysis and Screening Tool</h1>
+    <input type="text" id="searchInput" placeholder="Search NSE stocks (e.g. RELIANCE)">
+</section>
+
+
+<section class="live-section">
+    <h2 id="stockTitle"></h2>
+    <p id="stockPrice"></p>
+
+    <div id="chartContainer"></div>
+</section>
+
+
+<section class="filters">
+    <input type="number" id="peFilter" placeholder="Max PE">
+    <input type="number" id="mcFilter" placeholder="Min Market Cap">
+    <button onclick="applyFilters()">Apply Filters</button>
+</section>
+
+
+<section class="table-section">
+    <table>
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Company Name</th>
+                <th>PE</th>
+                <th>Market Cap</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="stockTable"></tbody>
+    </table>
+</section>
+
+
+<section class="compare-section">
+    <div id="compareSection"></div>
+</section>
+
+
+<section class="watchlist">
+    <h3>⭐ Watchlist</h3>
+    <ul id="watchlistItems"></ul>
+</section>
+
+
+<footer class="footer">
+
+    <div class="footer-row">
+
+       
+        <div class="footer-left">
+            <h2 class="logo">screener<span class="dot">.ai</span></h2>
+            <p>Stock analysis platform</p>
+        </div>
+
+       
+        <div class="footer-links">
+            <a href="#">About</a>
+            <a href="#">Support</a>
+            <a href="#">Docs</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+        </div>
+
+       
+        <div class="footer-right">
+            <span>© 2026 Swanubhav & Govind</span>
+        </div>
+
+    </div>
+
+</footer>
+
+<div id="loginModal" class="modal">
+    <div class="modal-box">
+        <h2>Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email"><br>
+        <input type="password" id="loginPassword" placeholder="Password"><br>
+        <button onclick="login()">Login</button>
+        <p onclick="closeModal()">Close</p>
+    </div>
+</div>
+
+
+<div id="registerModal" class="modal">
+    <div class="modal-box">
+        <h2>Register</h2>
+        <input type="email" id="regEmail" placeholder="Email"><br>
+        <input type="password" id="regPassword" placeholder="Password"><br>
+        <button onclick="register()">Register</button>
+        <p onclick="closeModal()">Close</p>
+    </div>
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
